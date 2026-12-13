@@ -2,6 +2,21 @@
 name = "hello-python"
 version = "0.1.0"
 
+# pixi run serve / build (pyjs-pack from this repository; elsewhere: pyjs-pack = "*")
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[tool.pixi.dependencies]
+python = "3.14.*"
+
+[tool.pixi.pypi-dependencies]
+pyjs-pack = { path = "../..", editable = true }
+
+[tool.pixi.tasks]
+build = "pyjs-pack build"
+serve = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }   # build, serve, open the browser
+
 [tool.pyjs-pack]
 appdir = "app"
 exclude = ["*.md"]
@@ -22,19 +37,3 @@ accent = "#ffd43b"
 
 [tool.pyjs-pack.test]
 expect = ["hello from python"]
-
-# pixi run build / serve (pyjs-pack from this repository; elsewhere: pyjs-pack = "*")
-[tool.pixi.workspace]
-channels = ["conda-forge"]
-platforms = ["osx-arm64", "linux-64", "win-64"]
-
-[tool.pixi.dependencies]
-python = "3.14.*"
-
-[tool.pixi.pypi-dependencies]
-pyjs-pack = { path = "../..", editable = true }
-
-[tool.pixi.tasks]
-build = "pyjs-pack build"
-serve = { cmd = "pyjs-pack serve", depends-on = ["build"] }
-run = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }   # ... and open it in the browser

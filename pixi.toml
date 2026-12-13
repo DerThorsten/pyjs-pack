@@ -16,12 +16,7 @@ args = [{ arg = "example", default = "python" }]
 cmd = "pyjs-pack build examples/{{ example }} --outdir site/{{ example }}"
 
 [tasks.serve]
-description = "Serve the page of an example on http://localhost:8000: pixi run serve kivy"
-args = [{ arg = "example", default = "python" }]
-cmd = "pyjs-pack serve examples/{{ example }} --outdir site/{{ example }}"
-
-[tasks.run]
-description = "Build an example, serve it and open it in the browser: pixi run run kivy"
+description = "Build an example, serve it and open it in the browser: pixi run serve kivy"
 args = [{ arg = "example", default = "python" }]
 cmd = "pyjs-pack build examples/{{ example }} --outdir site/{{ example }} && pyjs-pack serve examples/{{ example }} --outdir site/{{ example }} --open"
 

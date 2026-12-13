@@ -2,16 +2,7 @@
 name = "pong"
 version = "0.1.0"
 
-[tool.pyjs-pack]
-appdir = "app"
-dependencies = ["pygame-ce"]
-pre-main = "pygame"
-
-[tool.pyjs-pack.page]
-title = "Pong"
-canvas = "fit"          # the game's 800x500, scaled to the page
-
-# pixi run build / serve (pyjs-pack from this repository; elsewhere: pyjs-pack = "*")
+# pixi run serve / build (pyjs-pack from this repository; elsewhere: pyjs-pack = "*")
 [tool.pixi.workspace]
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64", "win-64"]
@@ -24,5 +15,13 @@ pyjs-pack = { path = "../..", editable = true }
 
 [tool.pixi.tasks]
 build = "pyjs-pack build"
-serve = { cmd = "pyjs-pack serve", depends-on = ["build"] }
-run = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }   # ... and open it in the browser
+serve = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }   # build, serve, open the browser
+
+[tool.pyjs-pack]
+appdir = "app"
+dependencies = ["pygame-ce"]
+pre-main = "pygame"
+
+[tool.pyjs-pack.page]
+title = "Pong"
+canvas = "fit"          # the game's 800x500, scaled to the page

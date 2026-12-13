@@ -233,14 +233,12 @@ Each directory of `examples/` is a project of its own (`python`,
 `custom-page`, `kivy`, `pygame`, `praylib`), with pixi tasks:
 
     cd examples/kivy
-    pixi run run              # builds, serves and opens the browser
-    pixi run serve            # builds, then http://localhost:8000
+    pixi run serve            # builds, serves and opens the browser
 
 From the repository's root, into `site/<example>`:
 
-    pixi run run kivy         # builds, serves and opens the browser
+    pixi run serve kivy       # builds, serves and opens the browser
     pixi run build kivy
-    pixi run serve kivy
     pixi run -e test test     # unit tests, then every example in headless chromium
 
 pyjs-pack needs Python 3.14 (it writes zstd archives).

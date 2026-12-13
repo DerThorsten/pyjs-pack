@@ -1,0 +1,8 @@
+.pixi/
+site/
+deployment/
+examples/*/pixi.lock
+__pycache__/
+*.pyc
+dist/
+screenshot.png

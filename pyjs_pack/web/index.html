@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__TITLE__</title>
+  <!--splash--><link rel="icon" href="__SPLASH__"><!--/splash-->
+  <style>
+    /* for a stylesheet of your own (page.css): the two colors, #stage, #canvas,
+       #loading (#splash, .title, .track, #loading-bar, #loading-step),
+       #fullscreen, #status */
+    :root { --background: __BACKGROUND__; --accent: __ACCENT__; }
+    html, body { height: 100%; margin: 0; }
+    body { background: var(--background); color: #fff; font: 15px system-ui, sans-serif; overflow: hidden; }
+
+    /* the stage: the page without margins. On it the canvas (sized by the
+       app, or scaled to the stage: page.canvas), over it the loading screen,
+       the fullscreen button and errors */
+    #stage { position: absolute; inset: 0; background: var(--background); }
+    canvas { display: block; outline: none; touch-action: none; }
+    body.canvas-fit #stage, body.canvas-fixed #stage { display: flex; align-items: center; justify-content: center; }
+    body.canvas-fixed canvas { max-width: 100%; height: auto; }
+
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+               justify-content: center; gap: 8px; background: var(--background); }
+    #splash { max-width: min(256px, 60%); max-height: 40%; margin-bottom: 16px; animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.6; } }
+    #loading .track { position: relative; width: min(400px, 80%); height: 2px; margin: 11px 0; background: #4d4d4d; }
+    #loading-bar { position: absolute; left: 0; top: -1px; width: 0; height: 4px; background: var(--accent); }
+    #loading-step { color: #999; }
+
+    #fullscreen { position: absolute; top: 8px; right: 8px; padding: 2px 8px; font-size: 18px; line-height: 1.2;
+                  color: #fff; background: rgba(0, 0, 0, 0.5); border: 1px solid #4d4d4d; border-radius: 4px;
+                  opacity: 0.35; cursor: pointer; }
+    #fullscreen:hover { opacity: 1; }
+    #status { position: absolute; left: 0; right: 0; bottom: 0; max-height: 60%; overflow: auto; padding: 8px 10px;
+              color: #f66; background: rgba(0, 0, 0, 0.85); white-space: pre-wrap; font-family: monospace; }
+    #status:empty, [hidden] { display: none !important; }
+  </style>
+  <!--css--><link rel="stylesheet" href="__CSS__"><!--/css-->
+</head>
+<body>
+  <div id="stage">
+    <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+    <div id="loading">
+      <!--splash--><img id="splash" src="__SPLASH__" alt=""><!--/splash-->
+      <div class="title">__TITLE__</div>
+      <div class="track"><div id="loading-bar"></div></div>
+      <div id="loading-step">loading…</div>
+    </div>
+    <!--fullscreen--><button id="fullscreen" title="Fullscreen">⛶</button><!--/fullscreen-->
+    <div id="status"></div>
+  </div>
+  <script type="module" src="./page.js"></script>
+</body>
+</html>

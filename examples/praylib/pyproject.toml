@@ -1,0 +1,33 @@
+[project]
+name = "hello-praylib"
+version = "0.1.0"
+
+[tool.pyjs-pack]
+appdir = "app"
+dependencies = ["praylib"]
+pre-main = "praylib"
+
+[tool.pyjs-pack.page]
+title = "Hello from praylib"
+canvas = "fit"          # the program's 800x500, scaled to the page
+fullscreen = true
+background = "#f5f5f5"
+
+[tool.pyjs-pack.test]
+expect = ["hello from praylib"]
+
+# pixi run build / serve (pyjs-pack from this repository; elsewhere: pyjs-pack = "*")
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[tool.pixi.dependencies]
+python = "3.14.*"
+
+[tool.pixi.pypi-dependencies]
+pyjs-pack = { path = "../..", editable = true }
+
+[tool.pixi.tasks]
+build = "pyjs-pack build"
+serve = { cmd = "pyjs-pack serve", depends-on = ["build"] }
+run = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }   # ... and open it in the browser

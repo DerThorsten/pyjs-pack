@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A page of its own</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    canvas { border: 1px solid #ccc; display: block; margin: 16px 0; }
+    #error { color: #c00; white-space: pre-wrap; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>A page of its own</h1>
+  <p id="progress">loading…</p>
+  <!-- the loader needs a canvas with this id; its parent is the stage -->
+  <div><canvas id="canvas" width="400" height="200" tabindex="0"></canvas></div>
+  <button id="count" disabled>Count in Python</button>
+  <div id="error"></div>
+
+  <script type="module">
+    import { start } from "./pyjs_loader.js";
+
+    const $ = (id) => document.getElementById(id);
+    window.addEventListener("pyjs-pack:progress", (e) => {
+      $("progress").textContent = `${Math.round(100 * e.detail.fraction)} % – ${e.detail.text}`;
+    });
+    window.addEventListener("pyjs-pack:error", (e) => { $("error").textContent = e.detail.text; });
+
+    await start();                    // the app runs: main.py has hooked the button
+    $("progress").textContent = "Python is running.";
+    $("count").disabled = false;
+  </script>
+</body>
+</html>

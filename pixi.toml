@@ -1,0 +1,67 @@
+[workspace]
+name = "pyjs-pack"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[dependencies]
+python = "3.14.*"
+
+[pypi-dependencies]
+pyjs-pack = { path = ".", editable = true }
+
+# one example into site/<name> (each example also has its own: cd examples/python; pixi run serve)
+[tasks.build]
+description = "Build the page of an example: pixi run build kivy"
+args = [{ arg = "example", default = "python" }]
+cmd = "pyjs-pack build examples/{{ example }} --outdir site/{{ example }}"
+
+[tasks.serve]
+description = "Serve the page of an example on http://localhost:8000: pixi run serve kivy"
+args = [{ arg = "example", default = "python" }]
+cmd = "pyjs-pack serve examples/{{ example }} --outdir site/{{ example }}"
+
+[tasks.run]
+description = "Build an example, serve it and open it in the browser: pixi run run kivy"
+args = [{ arg = "example", default = "python" }]
+cmd = "pyjs-pack build examples/{{ example }} --outdir site/{{ example }} && pyjs-pack serve examples/{{ example }} --outdir site/{{ example }} --open"
+
+# the pages in headless chromium (playwright; its browser lives in .pixi)
+[feature.test.dependencies]
+playwright-python = "*"
+pytest = "*"
+
+[feature.test.activation.env]
+PLAYWRIGHT_BROWSERS_PATH = "$PIXI_PROJECT_ROOT/.pixi/ms-playwright"
+
+[feature.test.tasks.browser]
+description = "Install the headless chromium for the tests"
+cmd = "playwright install chromium"
+
+[feature.test.tasks.unit]
+description = "The tests that need no browser and no network"
+cmd = "pytest tests/test_config.py tests/test_pack.py -q"
+
+[feature.test.tasks.test-example]
+description = "Build an example and load it in headless chromium: pixi run -e test test-example kivy"
+args = [{ arg = "example", default = "python" }]
+depends-on = ["browser"]
+cmd = "pyjs-pack build examples/{{ example }} --outdir site/{{ example }} && pyjs-pack test examples/{{ example }} --outdir site/{{ example }} --screenshot site/{{ example }}.png"
+
+[feature.test.tasks.test]
+description = "The unit tests, then every example in headless chromium"
+depends-on = [
+    "unit",
+    { task = "test-example", args = ["python"] },
+    { task = "test-example", args = ["custom-page"] },
+    { task = "test-example", args = ["pygame"] },
+    { task = "test-example", args = ["praylib"] },
+    { task = "test-example", args = ["kivy"] },
+    "test-kivy",
+]
+
+[feature.test.tasks.test-kivy]
+description = "The Kivy example: input and resizing (after test-example kivy)"
+cmd = "python tests/test_kivy.py site/kivy"
+
+[environments]
+test = ["test"]

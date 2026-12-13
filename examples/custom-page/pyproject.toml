@@ -1,0 +1,30 @@
+[project]
+name = "custom-page"
+version = "0.1.0"
+
+[tool.pyjs-pack]
+appdir = "app"
+
+# a page of its own: web/index.html, with a canvas and a button next to it
+[tool.pyjs-pack.page]
+dir = "web"
+canvas = "fixed"
+
+[tool.pyjs-pack.test]
+expect = ["ready to count"]
+
+# pixi run build / serve (pyjs-pack from this repository; elsewhere: pyjs-pack = "*")
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[tool.pixi.dependencies]
+python = "3.14.*"
+
+[tool.pixi.pypi-dependencies]
+pyjs-pack = { path = "../..", editable = true }
+
+[tool.pixi.tasks]
+build = "pyjs-pack build"
+serve = { cmd = "pyjs-pack serve", depends-on = ["build"] }
+run = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }   # ... and open it in the browser

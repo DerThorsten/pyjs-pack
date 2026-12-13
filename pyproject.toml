@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyjs-pack"
+description = "Pack a Python app into a static web page that runs it in the browser (pyjs, emscripten-forge)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Thorsten Beier" }]
+# (3.14: tarfile writes zstd)
+requires-python = ">=3.14"
+dynamic = ["version"]
+dependencies = ["py-rattler", "pathspec"]
+keywords = ["pyjs", "wasm", "emscripten", "emscripten-forge", "github-pages"]
+
+[project.optional-dependencies]
+test = ["playwright"]    # pyjs-pack test
+
+[project.urls]
+Repository = "https://github.com/DerThorsten/pyjs-pack"
+
+[project.scripts]
+pyjs-pack = "pyjs_pack.cli:main"
+
+[tool.hatch.version]
+path = "pyjs_pack/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["pyjs_pack", "examples", "tests"]
